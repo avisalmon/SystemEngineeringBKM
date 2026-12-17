@@ -60,6 +60,10 @@ def decks():
     return [n for n in markdown_files() if re.fullmatch(r"course/\d\d_[^/]+/slides\.md", n)]
 
 
+def chapters():
+    return [n for n in markdown_files() if re.fullmatch(r"course/\d\d_[^/]+/README\.md", n)]
+
+
 def read(name):
     return (ROOT / name).read_text(encoding="utf-8")
 
@@ -194,6 +198,21 @@ def test_the_house_style_check_catches_text_that_starts_in_english():
 @pytest.mark.parametrize("name", decks())
 def test_slide_decks_keep_their_format(name):
     assert not deck_problems(name), "\n".join(deck_problems(name))
+
+
+@pytest.mark.parametrize("chapter", chapters())
+def test_every_chapter_is_listed_everywhere(chapter):
+    """A published chapter is in the book's contents, a ready meeting on the start page, a line in the lessons log
+    and a row in the compass. Chapter 4 once stayed "soon" on the start page after it was published."""
+    folder = chapter.split("/")[1]
+    places = {
+        "course/README.md": f"]({folder}/README.md)",
+        "index.html": f'class="meeting ready" href="course/{folder}/index.html"',
+        "docs/lessons_log.md": f"](../course/{folder}/README.md)",
+        "docs/compass.md": f"](../course/{folder}/README.md)",
+    }
+    missing = [f"{name} (expected {text!r})" for name, text in places.items() if text not in read(name)]
+    assert not missing, f"{chapter} is missing from:\n" + "\n".join(missing)
 
 
 def test_markdown_has_no_long_dashes_or_arrows():
