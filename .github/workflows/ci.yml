@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/sync_skills.py --check
+      - run: python -m pytest -q
+  # CI checks the guide itself: the skills in both tools, the house style of the Hebrew documents, the links, the
+  # rendered course pages and the maintainer-mode rules. A user's projects live in my_projects/ and never reach it.
