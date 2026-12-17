@@ -1,0 +1,78 @@
+# Compass
+
+Where the course, the book and the mentor stand, and what comes next, on one page. It changes with the work: the
+change that publishes a chapter, lands a slice or moves a date updates this page too, and a test fails when a
+published chapter is missing from it. The details are in the [backlog](backlog.md) and the [spec](spec.md).
+
+**Last checked:** 17 December 2026.
+
+## At a glance
+
+- **The course:** 6 of 13 meetings held. Next: meeting 7, creating solutions, on 22 December 2026. Exercise 2 is
+  handed in that day.
+- **The book:** chapters 1 to 4 are published, each with its deck. Chapter 6 is being written; chapter 5 is not
+  started.
+- **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
+  phases 4 to 8 are being built. Next: slice 2, the schemas.
+
+## The course and the book
+
+Dates and topics come from the [course book](../course/README.md); the topics after meeting 6 may still change. The
+phase is the step of the [journey](journey.md) that the meeting teaches.
+
+| Meeting | Date | Topic | Phase | Book |
+|---|---|---|---|---|
+| 1 | 3.11.2026 | Introduction, the ICDM method, customer needs (part A) | 2 | [Chapter 1](../course/01_intro/README.md) and its deck: published |
+| 2 | 10.11.2026 | Collecting and analysing customer needs (part B) | 3 | [Chapter 2](../course/02_needs/README.md) and its deck: published. The NGT and market comparison sections are written from the slides until the recording of the meeting's second half arrives |
+| 3 | 17.11.2026 | External constraints and the characteristics | 3, 4 | [Chapter 3](../course/03_characteristics/README.md) and its deck: published |
+| 4 | 24.11.2026 | House of quality, decision table, performance spec | 4 | [Chapter 4](../course/04_house_and_spec/README.md) and its deck: published |
+| 5 | 1.12.2026 | QFD workshop, SRR, customer satisfaction functions | 4 | Not started |
+| Break | 8.12.2026 | Hanukkah: no meeting | None | None |
+| 6 | 15.12.2026 | Abstraction and functional analysis | 5 | Being written |
+| 7 | 22.12.2026 | Creating solutions | 5 | After the meeting |
+| 8 | 29.12.2026 | Sorting ideas: the morphological table and criteria | 5 | After the meeting |
+| 9 | 5.1.2027 | Merging ideas into first concepts | 6 | After the meeting |
+| 10 | 12.1.2027 | Evaluating and selecting the main concepts | 6 | After the meeting |
+| 11 | 19.1.2027 | Preliminary design principles, final presentation guidelines | 7 | After the meeting |
+| 12 | 26.1.2027 | Preliminary design: sizing, operations, production and support | 7 | After the meeting |
+| 13 | 3.2.2027, planned | Wrap-up and the teams' final presentations | 8 | After the meeting |
+
+The syllabus puts meeting 13 on 3.2.2027, a Wednesday, while the other meetings are on Tuesdays; the date will be
+confirmed.
+
+**Exercises.** Exercise 1, forming the teams and defining the needs, was set in meeting 1 and handed in at meeting 2.
+Exercise 2, translating the customer needs into a performance spec, has three parts presented in meetings 3, 4 and 6,
+and is handed in at meeting 7. Exercise 3, conceptual design and choosing and presenting the main concepts, has five
+parts presented in meetings 7 to 11, a final presentation in meeting 13, and a final report due 17.2.2027.
+
+## The mentor
+
+Thin slices in the order of [spec section 22](spec.md#22-build-order), each usable when it lands.
+
+| Slice | What it adds | State |
+|---|---|---|
+| 1 | The scaffold: five skills in Claude Code and GitHub Copilot, the journey, the update and health checks, the tests and CI | Done, 17.12.2026 |
+| 2 | The JSON schemas for phases 2 and 3: the project, stakeholders, interviews, scenarios, needs, NGT votes, decisions and the AI log | Next |
+| 3 | The engine, `python -m sebkm`: new, add, check, lint, status, render, and the NGT voting forms | Not started |
+| 4 | The skills `se-needs`, `se-project`, `se-research` and `se-interview` | Not started |
+| 5 | The worked example as a real project in `examples/window_cleaning/`, checked by CI | Not started. For now the folder is a map to the example at the end of chapters 1 to 4 |
+| 6 | A dry run from a fresh clone, in both tools | Not started |
+| Then | Phases 4 to 8, each after the meetings that teach it | Not started |
+
+## Next
+
+- **The book:** chapter 6 (being written), chapter 5, and chapter 7 after meeting 7.
+- **The mentor:** slice 2, the schemas.
+
+## Waiting on
+
+- **The recording of the second half of meeting 2,** to rewrite the NGT and market comparison sections of chapter 2
+  in the lecturer's voice.
+- **Dr. Amihud Hari's answers** to the [open questions](backlog.md#questions-for-dr-amihud-hari).
+
+## Open decisions
+
+- **Phase 4 in conversation, now?** Exercise 2, handed in at meeting 7, ends with phase 4 work: the characteristics,
+  the house of quality and the spec. Chapters 3 and 4 now teach it, so the mentor could run phase 4 in conversation,
+  the way it runs phases 2 and 3, before its tools exist. Today the [journey](journey.md) lists phase 4 as being
+  built, so the mentor only explains it.

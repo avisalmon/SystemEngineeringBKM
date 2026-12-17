@@ -1,7 +1,8 @@
 # Backlog
 
 What is not built yet, and what is built but not proven yet. The mentor never pretends any of it works: until a tool
-lands, the chat says so and works with what exists.
+lands, the chat says so and works with what exists. Where everything stands today, on one page: the
+[compass](compass.md).
 
 ## The mentor, slice by slice
 
@@ -28,7 +29,7 @@ The order agreed on 16 November 2026. Thin slices, each usable when it lands.
 
 - [ ] Chapter 2, the second part of meeting 2: NGT and the market comparison, rewritten in the lecturer's voice
       when the recording arrives. It is a private Google Drive file (gotcha 6).
-- [ ] Chapter 3 and its deck, from meeting 3 (17 November 2026).
+- [ ] Chapters 5 to 13 and their decks, one after each meeting. The [compass](compass.md) shows where each stands.
 - [ ] The decks as PowerPoint files too, not only HTML.
 
 ## Questions for Dr. Amihud Hari

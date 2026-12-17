@@ -59,6 +59,7 @@ layout; never copy a slide image.
    its Markdown; never edit it by hand.
 2. `.\env\Scripts\python.exe -m pytest -q tests\test_course.py`.
 3. Update the table of contents in [course/README.md](../../../course/README.md) (the "לקריאה" column links the
-   chapter and the deck), the meetings list and the latest-deck button in `index.html`, and add a line to
-   [docs/lessons_log.md](../../../docs/lessons_log.md).
+   chapter and the deck), the meetings list and the latest-deck button in `index.html`, the meeting's row in
+   [docs/compass.md](../../../docs/compass.md), and add a line to [docs/lessons_log.md](../../../docs/lessons_log.md).
+   `test_every_chapter_is_listed_everywhere` fails when the chapter is missing from one of them.
 4. Run the whole suite and publish the way `CLAUDE.local.md` says.

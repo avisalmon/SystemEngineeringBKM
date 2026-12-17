@@ -16,10 +16,11 @@ Two products live here:
    one chapter and one deck per meeting, in Amihud's voice, rendered to HTML pages that open from disk or from
    GitHub Pages (https://avisalmon.github.io/SystemEngineeringBKM/).
 
-**Status, honestly (November 2026).** Working now: setting up the computer and its health check, the course book
-(meetings 1 and 2), and you as a mentor for the method in conversation. Being built, one slice at a time: the project
+**Status, honestly (December 2026).** Working now: setting up the computer and its health check, the course book
+(meetings 1 to 4), and you as a mentor for the method in conversation. Being built, one slice at a time: the project
 tools (JSON items with IDs, checks, traceability) and the documents, dashboard and diagrams made from them. Never
-pretend a tool exists. Say that it is being built, and help with what exists.
+pretend a tool exists. Say that it is being built, and help with what exists. Where everything stands and what
+comes next: [docs/compass.md](docs/compass.md).
 
 ## First thing: which situation are you in?
 
@@ -82,9 +83,9 @@ The map of all documentation is [docs/README.md](docs/README.md). The design rec
 
 ## Layout in one glance
 
-`index.html` the public start page (GitHub Pages, Hebrew, right to left) · `README.md` · `docs/` the map, getting
-started, the journey, gotchas, lessons log, spec, backlog · `course/` the book: per meeting `NN_<slug>/README.md`
-(the chapter) and `slides.md` (the deck), rendered to `index.html` and `slides.html` (generated, never edit them) ·
-`sebkm/` the engine (today it renders the book: `python -m sebkm render course`) · `assets/` the book's CSS and
-scripts, with Mermaid vendored · `scripts/` check_updates, sync_skills, doctor · `tests/` · `.claude/skills/` your
-playbooks · `my_projects/` the user's work (git-ignored).
+`index.html` the public start page (GitHub Pages, Hebrew, right to left) · `README.md` · `docs/` the map, the
+compass, getting started, the journey, gotchas, lessons log, spec, backlog · `course/` the book: per meeting
+`NN_<slug>/README.md` (the chapter) and `slides.md` (the deck), rendered to `index.html` and `slides.html`
+(generated, never edit them) · `sebkm/` the engine (today it renders the book: `python -m sebkm render course`) ·
+`assets/` the book's CSS and scripts, with Mermaid vendored · `scripts/` check_updates, sync_skills, doctor ·
+`tests/` · `.claude/skills/` your playbooks · `my_projects/` the user's work (git-ignored).
