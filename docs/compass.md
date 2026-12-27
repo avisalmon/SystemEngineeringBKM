@@ -4,13 +4,13 @@ Where the course, the book and the mentor stand, and what comes next, on one pag
 change that publishes a chapter, lands a slice or moves a date updates this page too, and a test fails when a
 published chapter is missing from it. The details are in the [backlog](backlog.md) and the [spec](spec.md).
 
-**Last checked:** 17 December 2026.
+**Last checked:** 27 December 2026.
 
 ## At a glance
 
-- **The course:** 6 of 13 meetings held. Next: meeting 7, creating solutions, on 22 December 2026. Exercise 2 is
-  handed in that day.
-- **The book:** chapters 1 to 4 are published, each with its deck. Chapter 6 is being written; chapter 5 is not
+- **The course:** 7 of 13 meetings held. Next: meeting 8, sorting ideas, on 29 December 2026. Exercise 2 was
+  handed in at meeting 7; all teams were asked to send their list of basic problems for feedback before going on.
+- **The book:** chapters 1 to 4 and 6 are published, each with its deck. Chapter 7 is next; chapter 5 is not
   started.
 - **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
   phases 4 to 8 are being built. Next: slice 2, the schemas.
@@ -28,8 +28,8 @@ phase is the step of the [journey](journey.md) that the meeting teaches.
 | 4 | 24.11.2026 | House of quality, decision table, performance spec | 4 | [Chapter 4](../course/04_house_and_spec/README.md) and its deck: published |
 | 5 | 1.12.2026 | QFD workshop, SRR, customer satisfaction functions | 4 | Not started |
 | Break | 8.12.2026 | Hanukkah: no meeting | None | None |
-| 6 | 15.12.2026 | Abstraction and functional analysis | 5 | Being written |
-| 7 | 22.12.2026 | Creating solutions | 5 | After the meeting |
+| 6 | 15.12.2026 | Abstraction and functional analysis | 5 | [Chapter 6](../course/06_abstraction/README.md) and its deck: published. Written from the recordings of meetings 6 and 7, the lecturer's deck and the functional analysis guide |
+| 7 | 22.12.2026 | Creating solutions | 5 | Next |
 | 8 | 29.12.2026 | Sorting ideas: the morphological table and criteria | 5 | After the meeting |
 | 9 | 5.1.2027 | Merging ideas into first concepts | 6 | After the meeting |
 | 10 | 12.1.2027 | Evaluating and selecting the main concepts | 6 | After the meeting |
@@ -55,13 +55,14 @@ Thin slices in the order of [spec section 22](spec.md#22-build-order), each usab
 | 2 | The JSON schemas for phases 2 and 3: the project, stakeholders, interviews, scenarios, needs, NGT votes, decisions and the AI log | Next |
 | 3 | The engine, `python -m sebkm`: new, add, check, lint, status, render, and the NGT voting forms | Not started |
 | 4 | The skills `se-needs`, `se-project`, `se-research` and `se-interview` | Not started |
-| 5 | The worked example as a real project in `examples/window_cleaning/`, checked by CI | Not started. For now the folder is a map to the example at the end of chapters 1 to 4 |
+| 5 | The worked example as a real project in `examples/window_cleaning/`, checked by CI | Not started. For now the folder is a map to the example at the end of chapters 1 to 4 and 6 |
 | 6 | A dry run from a fresh clone, in both tools | Not started |
 | Then | Phases 4 to 8, each after the meetings that teach it | Not started |
 
 ## Next
 
-- **The book:** chapter 6 (being written), chapter 5, and chapter 7 after meeting 7.
+- **The book:** chapter 7, from meeting 7 and the solution-principles guides; then chapter 8 after meeting 8, and
+  chapter 5 when its material is gathered.
 - **The mentor:** slice 2, the schemas.
 
 ## Waiting on
