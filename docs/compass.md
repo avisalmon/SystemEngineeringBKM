@@ -4,7 +4,7 @@ Where the course, the book and the mentor stand, and what comes next, on one pag
 change that publishes a chapter, lands a slice or moves a date updates this page too, and a test fails when a
 published chapter is missing from it. The details are in the [backlog](backlog.md) and the [spec](spec.md).
 
-**Last checked:** 28 December 2026.
+**Last checked:** 27 December 2026.
 
 ## At a glance
 
