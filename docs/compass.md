@@ -10,8 +10,8 @@ published chapter is missing from it. The details are in the [backlog](backlog.m
 
 - **The course:** 7 of 13 meetings held. Next: meeting 8, sorting ideas, on 29 December 2026. Exercise 2 was
   handed in at meeting 7; all teams were asked to send their list of basic problems for feedback before going on.
-- **The book:** chapters 1 to 4, 6 and 7 are published, each with its deck. Chapter 8 follows meeting 8; chapter 5
-  is not started.
+- **The book:** chapters 1 to 7 are published, each with its deck. Chapter 5, the workshop, is written as a
+  facilitator's guide, since the workshop itself was not recorded. Chapter 8 follows meeting 8.
 - **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
   phases 4 to 8 are being built. Next: slice 2, the schemas.
 
@@ -26,7 +26,7 @@ phase is the step of the [journey](journey.md) that the meeting teaches.
 | 2 | 10.11.2026 | Collecting and analysing customer needs (part B) | 3 | [Chapter 2](../course/02_needs/README.md) and its deck: published. The NGT and market comparison sections are written from the slides until the recording of the meeting's second half arrives |
 | 3 | 17.11.2026 | External constraints and the characteristics | 3, 4 | [Chapter 3](../course/03_characteristics/README.md) and its deck: published |
 | 4 | 24.11.2026 | House of quality, decision table, performance spec | 4 | [Chapter 4](../course/04_house_and_spec/README.md) and its deck: published |
-| 5 | 1.12.2026 | QFD workshop, SRR, customer satisfaction functions | 4 | Not started |
+| 5 | 1.12.2026 | QFD workshop, SRR, customer satisfaction functions | 4 | [Chapter 5](../course/05_qfd_workshop/README.md) and its deck: published. The workshop was held without cameras, so the chapter is a guide to running it, reconstructed from the lecturer's briefing in meeting 4, his requirements deck, the QRD formats workbook, the 2007 paper and the teams' reports in meeting 6 |
 | Break | 8.12.2026 | Hanukkah: no meeting | None | None |
 | 6 | 15.12.2026 | Abstraction and functional analysis | 5 | [Chapter 6](../course/06_abstraction/README.md) and its deck: published. Written from the recordings of meetings 6 and 7, the lecturer's deck and the functional analysis guide |
 | 7 | 22.12.2026 | Creativity and solution principles | 5 | [Chapter 7](../course/07_solution_principles/README.md) and its deck: published. Written from the recording of meeting 7, the lecturer's creativity and criteria deck, and the solution-principles and criteria guides; stage 5 (the criteria) is covered briefly, since the lecturer deferred it to meeting 8 |
