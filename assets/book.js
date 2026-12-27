@@ -13,7 +13,19 @@
   var MERMAID_THEME = {
     primaryColor: '#e0e8fb', primaryBorderColor: '#1d4ed8', primaryTextColor: '#17202e',
     textColor: '#17202e', lineColor: '#556173', clusterBkg: '#f7f8fb', clusterBorder: '#c9d2e0',
-    edgeLabelBackground: '#ffffff', fontSize: '16px'
+    edgeLabelBackground: '#ffffff', fontSize: '16px',
+    /* Charts (xychart, quadrantChart): the base theme would draw them in a pale cream */
+    xyChart: { plotColorPalette: '#1d4ed8,#b45309,#15803d,#7e22ce', backgroundColor: '#f5f7fb' },
+    quadrantPointFill: '#1d4ed8', quadrantPointTextFill: '#17202e', quadrantTitleFill: '#17202e',
+    quadrantXAxisTextFill: '#17202e', quadrantYAxisTextFill: '#17202e',
+    quadrantInternalBorderStrokeFill: '#1d4ed8', quadrantExternalBorderStrokeFill: '#1d4ed8'
+  };
+  var MERMAID_CHARTS = {
+    xyChart: { width: 700, height: 400, useMaxWidth: true, titleFontSize: 18,
+      xAxis: { labelFontSize: 14, titleFontSize: 16 }, yAxis: { labelFontSize: 14, titleFontSize: 16 } },
+    quadrantChart: { chartWidth: 620, chartHeight: 480, useMaxWidth: true, pointLabelFontSize: 14,
+      pointRadius: 6, quadrantLabelFontSize: 16, xAxisLabelFontSize: 15, yAxisLabelFontSize: 15,
+      titleFontSize: 20 }
   };
 
   function all(selector, scope) {
@@ -60,18 +72,22 @@
       root.classList.add('diagrams-off');
       return Promise.resolve();
     }
+    // Configured at once, before the window's load event: otherwise Mermaid's own start on load may draw
+    // the diagrams first, with its default theme and font, and the drawing below finds nothing left to do.
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      suppressErrorRendering: true,
+      fontFamily: getComputedStyle(document.body).fontFamily,
+      themeVariables: MERMAID_THEME,
+      flowchart: { htmlLabels: true, useMaxWidth: true },
+      xyChart: MERMAID_CHARTS.xyChart,
+      quadrantChart: MERMAID_CHARTS.quadrantChart
+    });
     var sources = nodes.map(function (pre) { return pre.textContent; });
     var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     return fonts.then(function () {
-      window.mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: 'base',
-        suppressErrorRendering: true,
-        fontFamily: getComputedStyle(document.body).fontFamily,
-        themeVariables: MERMAID_THEME,
-        flowchart: { htmlLabels: true, useMaxWidth: true }
-      });
       return window.mermaid.run({ nodes: nodes, suppressErrors: true });
     }).catch(function (error) {
       console.warn('SystemEngineeringBKM: a diagram could not be drawn.', error);
