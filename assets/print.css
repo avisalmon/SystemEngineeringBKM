@@ -1,0 +1,161 @@
+/* SystemEngineeringBKM: the print edition of the course book (python -m sebkm pdf course).
+   A4, mirrored margins for a right-to-left book, black and white inside; the colour is on the cover.
+   Chromium prints out/print/book.html with this sheet; sebkm/printing.py explains the whole pipeline. */
+
+@page { size: A4; margin: 18mm 16mm 22mm 16mm; }
+/* Page 1 is a ":right" page whatever the direction of the text. In a Hebrew book the spine of an odd
+   page is on its right, so the inner margin goes there; even pages mirror it. */
+@page :right { margin-right: 24mm; }
+@page :left { margin-left: 24mm; }
+
+:root {
+  --font: "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+  --rule: #9a9a9a;
+  --soft: #f2f2f2;
+}
+html { font-size: 11pt; }
+body { margin: 0; font-family: var(--font); line-height: 1.6; color: #000; background: #fff; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+a[dir="ltr"] { overflow-wrap: anywhere; }
+/* The page of a cross reference, for the reader of the paper book */
+.pg { white-space: nowrap; color: #444; }
+h1, h2, h3, h4 { break-after: avoid-page; break-after: avoid; line-height: 1.3; }
+p, li { orphans: 3; widows: 3; }
+img { max-width: 100%; }
+.anchor { display: none; }
+
+/* The parts of the book, each on a new page; the blank pages keep every part on an odd page */
+.colophon, .toc, .part, .blank { break-before: page; }
+.blank { height: 1mm; }
+
+/* The title page and the colophon */
+.title-page {
+  height: 250mm; padding-top: 48mm; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.title-page .eyebrow { margin: 0; font-size: 13pt; letter-spacing: .04em; color: #333; }
+.title-page h1 { margin: 6mm 0; font-size: 30pt; line-height: 1.2; }
+.title-page .sub { margin: 0; max-width: 130mm; font-size: 13pt; line-height: 1.6; color: #222; }
+.title-page .lecturer { margin: 14mm 0 0; font-size: 18pt; font-weight: 700; }
+.title-page .edition, .title-page .editor { margin: 2mm 0 0; font-size: 11.5pt; color: #333; }
+.title-page .foot { margin: auto 0 0; font-size: 10pt; line-height: 1.6; color: #444; }
+.colophon {
+  height: 250mm; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  font-size: 9.5pt; line-height: 1.6; color: #222;
+}
+.colophon p { margin: 0 0 3mm; }
+
+/* The table of contents: a fixed column for the page numbers, so the numbers of the second pass take
+   the same room as the placeholders of the first */
+.toc h1 { margin: 0 0 8mm; font-size: 24pt; }
+.toc ol { margin: 0; padding: 0; list-style: none; }
+.toc li.h1 { margin-top: 3.5mm; font-size: 11.5pt; font-weight: 700; }
+.toc li.h1 > a { break-after: avoid; }
+/* The list items are blocks, so orphans and widows do not apply: keep the first two and the last two
+   sections of a chapter on one page by hand. */
+.toc li.h2:nth-child(-n+2), .toc li.h2:nth-last-child(-n+2) { break-before: avoid; }
+.toc li.h2 { padding-inline-start: 7mm; font-size: 10pt; font-weight: 400; }
+.toc a { display: flex; align-items: baseline; gap: 2mm; text-decoration: none; }
+.toc .t { flex: 0 1 auto; }
+/* No transform here: Chromium prints transformed content on every page of the document, clipped away. */
+.toc .dots { flex: 1 1 auto; min-width: 6mm; border-bottom: 1px dotted #888; position: relative; bottom: 1mm; }
+.toc .n { flex: 0 0 9mm; text-align: left; direction: ltr; font-variant-numeric: tabular-nums; }
+
+/* The opening of a part: the number, the eyebrow line, the title, and the lead */
+.opener { margin-bottom: 10mm; }
+.opener .num { margin: 0 0 2mm; font-size: 64pt; font-weight: 800; line-height: .9; color: #c4c4c4; }
+.opener .eyebrow { margin: 0 0 2mm; font-size: 10pt; letter-spacing: .03em; color: #444; }
+.opener h1 { margin: 0 0 5mm; font-size: 26pt; line-height: 1.2; }
+.opener .lead {
+  margin: 0; padding-inline-start: 4mm; border-inline-start: 1.2mm solid #000;
+  font-size: 11.5pt; line-height: 1.6;
+}
+
+/* The text. Child selectors on purpose: the labels inside the diagrams are <p> too. */
+.prose > :first-child { margin-top: 0; }
+.prose > p, .prose > ul, .prose > ol { margin: 0 0 1em; }
+.prose > p { text-wrap: pretty; }
+.prose > h2 { margin: 9mm 0 3mm; font-size: 16pt; }
+.prose > h2::before { content: ""; display: block; width: 12mm; height: 1.2mm; margin-bottom: 2mm; background: #000; }
+.prose > h3 { margin: 6mm 0 2mm; font-size: 13pt; }
+.prose > h4 { margin: 5mm 0 2mm; font-size: 11.5pt; }
+.prose ul, .prose ol { padding-inline-start: 6mm; }
+.prose li { margin: .25em 0; }
+.prose li > p { margin: .3em 0; }
+.prose > hr { margin: 7mm 0; border: 0; border-top: 1px solid var(--rule); }
+
+/* Code */
+code {
+  font-family: var(--mono); font-size: .9em; padding: 0 .3em; background: #ececec;
+  direction: ltr; unicode-bidi: isolate;
+}
+pre.code {
+  margin: 4mm 0; padding: 3mm 4mm; border: 1px solid #bbb; background: var(--soft);
+  font-size: 9pt; line-height: 1.5; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+pre.code code { padding: 0; background: none; font-size: inherit; }
+
+/* Tables: the header row repeats after a page break; a row never breaks */
+.table-wrap { margin: 4mm 0; border: 1px solid #999; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 9.5pt; line-height: 1.45; }
+.table-wrap thead { display: table-header-group; }
+.table-wrap tr { break-inside: avoid; }
+.table-wrap th, .table-wrap td {
+  padding: 1.6mm 2.4mm; text-align: start; vertical-align: top; border-bottom: 1px solid #ccc;
+}
+.table-wrap thead th { background: #e4e4e4; font-weight: 700; border-bottom: 1px solid #777; }
+.table-wrap tbody tr:nth-child(even) { background: #f6f6f6; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+/* The plan of the meetings in the preface: the meeting and its date on one line each */
+table.plan th:nth-child(-n+2), table.plan td:nth-child(-n+2) { white-space: nowrap; }
+
+/* Quotes and the two kinds of callout */
+blockquote { margin: 4mm 0; padding-inline-start: 4mm; border-inline-start: 1px solid #777; color: #222; }
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+blockquote > p { margin: .5em 0; }
+blockquote.note {
+  padding: 3mm 4mm; border: 1px solid #999; border-radius: 2mm; background: var(--soft); color: #000;
+  font-size: 10pt; line-height: 1.55; break-inside: avoid;
+}
+blockquote.note.attention { border-width: 1.5px; border-color: #000; }
+blockquote.note > p:first-child > strong:first-child { color: #000; }
+
+/* Diagrams: Mermaid draws them in the page before it is printed; a diagram it cannot draw shows its
+   source, and the build stops with an error */
+.diagram {
+  margin: 5mm 0; padding: 3mm; border: 1px solid #aaa; border-radius: 2mm; background: #fff;
+  direction: ltr; text-align: center; font-size: 11pt; line-height: 1.5; break-inside: avoid;
+}
+.diagram pre.mermaid { margin: 0; font-family: var(--font); white-space: normal; }
+.diagram pre.mermaid.failed {
+  font-family: var(--mono); font-size: 8.5pt; text-align: left; white-space: pre-wrap;
+}
+.diagram svg { display: block; margin: 0 auto; max-width: 100%; height: auto; max-height: 240mm; }
+.diagram foreignObject p { margin: 0; }
+.diagram foreignObject div, .diagram foreignObject p { unicode-bidi: plaintext; }
+
+/* The cover: the only colour in the book. Printed from out/print/cover.html, without page margins:
+   the front, the blank inside of the front, and the back. */
+.cover {
+  position: relative; box-sizing: border-box; width: 210mm; height: 297mm; overflow: hidden;
+  padding: 26mm 22mm 20mm; display: flex; flex-direction: column; break-after: page;
+  color: #fff; background: #0b1f4b linear-gradient(155deg, #0b1f4b 0%, #1d4ed8 62%, #2563eb 100%);
+}
+.cover:last-child { break-after: auto; }
+.cover.inside { background: #fff; color: #000; }
+.cover .eyebrow { margin: 0; font-size: 15pt; font-weight: 600; letter-spacing: .02em; opacity: .92; }
+.cover h1 { margin: 8mm 0 6mm; font-size: 36pt; line-height: 1.15; font-weight: 800; white-space: nowrap; }
+.cover .sub { margin: 0; max-width: 140mm; font-size: 15pt; line-height: 1.5; opacity: .95; }
+.cover .lecturer { margin: 14mm 0 0; font-size: 22pt; font-weight: 700; }
+.cover .editor { margin: 2mm 0 0; font-size: 13pt; opacity: .9; }
+.cover .foot {
+  margin-top: auto; padding-top: 6mm; border-top: 1px solid rgba(255, 255, 255, .45);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; font-size: 11pt;
+}
+.cover .motif { position: absolute; left: -28mm; bottom: -36mm; width: 170mm; opacity: .14; }
+.cover.back .blurb { margin: 0 0 8mm; max-width: 150mm; font-size: 13.5pt; line-height: 1.7; }
+.cover.back .small { margin: 0 0 4mm; max-width: 150mm; font-size: 11pt; line-height: 1.6; opacity: .92; }

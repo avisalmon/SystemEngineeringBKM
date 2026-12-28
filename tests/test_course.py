@@ -52,8 +52,12 @@ def hebrew_documents():
     names = set(markdown_files())
     wanted = {"README.md", "docs/README.md", "docs/get_started.md", "docs/journey.md", "docs/lessons_log.md",
               "my_projects/README.md", "course/README.md"}  # fmt: skip
-    book = {n for n in names if re.fullmatch(r"course/\d\d_[^/]+/(README|slides)\.md", n)}
+    book = {n for n in names if re.fullmatch(r"course/(\d\d_[^/]+/(README|slides)|[^/]+)\.md", n)}
     return sorted((wanted & names) | book)
+
+
+def appendices():
+    return [n for n in markdown_files() if re.fullmatch(r"course/[^/]+\.md", n) and n != "course/README.md"]
 
 
 def decks():
@@ -211,8 +215,15 @@ def test_every_chapter_is_listed_everywhere(chapter):
         "docs/lessons_log.md": f"](../course/{folder}/README.md)",
         "docs/compass.md": f"](../course/{folder}/README.md)",
     }
+    places.update({name: f"]({folder}/README.md" for name in appendices()})
     missing = [f"{name} (expected {text!r})" for name, text in places.items() if text not in read(name)]
     assert not missing, f"{chapter} is missing from:\n" + "\n".join(missing)
+
+
+@pytest.mark.parametrize("name", appendices())
+def test_every_appendix_is_linked_from_the_front_page(name):
+    """An appendix (the glossary) that no page links to is invisible; the front page is the place for it."""
+    assert f"]({name.split('/')[1]})" in read("course/README.md"), f"course/README.md does not link {name}"
 
 
 def test_markdown_has_no_long_dashes_or_arrows():

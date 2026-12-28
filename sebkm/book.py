@@ -8,6 +8,7 @@ The pages are committed next to their Markdown sources, so GitHub Pages serves t
     course/README.md             ->  course/index.html             the front page of the book
     course/NN_<name>/README.md   ->  course/NN_<name>/index.html   the chapter of meeting NN
     course/NN_<name>/slides.md   ->  course/NN_<name>/slides.html  the slide deck of meeting NN
+    course/<name>.md             ->  course/<name>.html            an appendix (the glossary, ...)
 
 Every relative link is checked. A link to a rendered source becomes a link to its page, a link to any
 other file of the repository opens that file on GitHub, and a missing file or section is an error.
@@ -281,8 +282,8 @@ class Slide:
 class Doc:
     src: str  # the Markdown source, a POSIX path from the repository root
     out: str  # the generated page
-    kind: str  # "front", "chapter" or "deck"
-    number: int  # the meeting number; 0 for the front page
+    kind: str  # "front", "chapter", "deck" or "appendix"
+    number: int  # the meeting number; 0 for the front page and the appendices
     text: str
     h1: str = ""
     tokens: list[Token] = field(default_factory=list)
@@ -345,6 +346,7 @@ class Book:
         self.front = self.docs[0]
         self.chapters = {doc.number: doc for doc in self.docs if doc.kind == "chapter"}
         self.decks = {doc.number: doc for doc in self.docs if doc.kind == "deck"}
+        self.appendices = [doc for doc in self.docs if doc.kind == "appendix"]
         for doc in self.docs:
             self.parse(doc)
         for doc in self.docs:
@@ -366,6 +368,9 @@ class Book:
                 docs.append(Doc(f"{base}/README.md", f"{base}/index.html", "chapter", number, read(f"{base}/README.md")))
             if (folder / "slides.md").is_file():
                 docs.append(Doc(f"{base}/slides.md", f"{base}/slides.html", "deck", number, read(f"{base}/slides.md")))
+        for path in sorted(p for p in (ROOT / "course").glob("*.md") if p.name != "README.md"):
+            src = f"course/{path.name}"
+            docs.append(Doc(src, f"course/{path.stem}.html", "appendix", 0, read(src)))
         return docs
 
     def parse(self, doc: Doc) -> None:
@@ -601,6 +606,11 @@ class Book:
         mobile += ["</ol>", "</details>"]
         return "\n".join(side), "\n".join(mobile)
 
+    @staticmethod
+    def label(doc: Doc) -> str:
+        """The short name of an appendix for the navigation: the prefix of its title, or the whole title."""
+        return split_title(doc.h1)[0] or doc.h1
+
     def pager(self, doc: Doc) -> str:
         def card(target: str, cls: str, small: str, title: str) -> str:
             text = f"<span><small>{esc(small)}</small><b>{esc(title)}</b></span>"
@@ -614,6 +624,19 @@ class Book:
             if numbers:
                 first = self.chapters[numbers[0]]
                 cards.append(card(first.out, "next", "הבא", first.h1))
+        elif doc.kind == "appendix":
+            k = self.appendices.index(doc)
+            if k:
+                before = self.appendices[k - 1]
+                cards.append(card(before.out, "prev", "הקודם", before.h1))
+            elif numbers:
+                last = self.chapters[numbers[-1]]
+                cards.append(card(last.out, "prev", "הקודם", last.h1))
+            else:
+                cards.append(card(self.front.out, "prev", "הקודם", f"{BOOK}: על הספר ותוכן העניינים"))
+            if k + 1 < len(self.appendices):
+                after = self.appendices[k + 1]
+                cards.append(card(after.out, "next", "הבא", after.h1))
         else:
             k = numbers.index(doc.number)
             if k:
@@ -629,6 +652,9 @@ class Book:
                     '<div class="pg next soon"><span><small>הבא · בקרוב</small>'
                     f"<b>פרק {doc.number + 1}: {esc(self.topics[doc.number + 1])}</b></span></div>"
                 )
+            elif self.appendices:
+                first = self.appendices[0]
+                cards.append(card(first.out, "next", "הבא", first.h1))
         return '<nav class="pager" aria-label="ניווט בין הפרקים">' + "".join(cards) + "</nav>"
 
     def top(self, doc: Doc, progress: bool) -> str:
@@ -644,6 +670,7 @@ class Book:
                 links.append((self.decks[doc.number].out, "המצגת"))
             elif doc.kind == "deck" and doc.number in self.chapters:
                 links.append((self.chapters[doc.number].out, "הפרק"))
+        links += [(appendix.out, self.label(appendix)) for appendix in self.appendices if appendix is not doc]
         nav = "".join(f'<a href="{esc(rel_url(doc.out, target))}">{esc(text)}</a>' for target, text in links)
         nav += f'<a href="{REPO_URL}" target="_blank" rel="noopener">GitHub</a>'
         home = esc(rel_url(doc.out, "index.html"))
@@ -684,6 +711,8 @@ class Book:
                     "text": f"מתחילים לקרוא: פרק {first.number}",
                     "href": rel_url(doc.out, first.out),
                 })
+        elif doc.kind == "appendix":
+            eyebrow = f"{BOOK} · {kicker or 'נספח'}"
         else:
             eyebrow = f"{BOOK} · {kicker or 'פרק ' + str(doc.number)}"
         side, mobile = self.tocs(body, "בפרק הזה" if doc.kind == "chapter" else "בעמוד הזה")
