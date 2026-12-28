@@ -62,4 +62,10 @@ layout; never copy a slide image.
    chapter and the deck), the meetings list and the latest-deck button in `index.html`, the meeting's row in
    [docs/compass.md](../../../docs/compass.md), and add a line to [docs/lessons_log.md](../../../docs/lessons_log.md).
    `test_every_chapter_is_listed_everywhere` fails when the chapter is missing from one of them.
-4. Run the whole suite and publish the way `CLAUDE.local.md` says.
+4. Rebuild the print edition, `.\env\Scripts\python.exe -m sebkm pdf course`: one PDF, `course/book.pdf`, with a
+   colour cover and a black-and-white body, committed next to the chapters. It needs Playwright with Chromium
+   and PyMuPDF on this computer (`pip install playwright pymupdf`, then `playwright install chromium`); a test
+   fails when the committed PDF was built from fewer chapters than the book has. Leaf through the new chapter's
+   pages: a diagram that came out too small is redrawn tighter by the build, and one that is still unreadable
+   needs a shorter layout in the Markdown.
+5. Run the whole suite and publish the way `CLAUDE.local.md` says.

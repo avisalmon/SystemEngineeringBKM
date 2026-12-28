@@ -12,7 +12,9 @@ published chapter is missing from it. The details are in the [backlog](backlog.m
   handed in at meeting 7; all teams were asked to send their list of basic problems for feedback before going on.
 - **The book:** chapters 1 to 7 are published, each with its deck, a one-page summary at the end of every chapter,
   and a glossary of the book's terms. Chapter 5, the workshop, is written as a facilitator's guide, since the
-  workshop itself was not recorded. Chapter 8 follows meeting 8.
+  workshop itself was not recorded. A print edition, [one PDF](../course/book.pdf) with a colour cover, a
+  black-and-white body, page numbers in the contents and after every cross reference, is rebuilt after each
+  chapter. Chapter 8 follows meeting 8.
 - **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
   phases 4 to 8 are being built. Next: slice 2, the schemas.
 
@@ -63,7 +65,7 @@ Thin slices in the order of [spec section 22](spec.md#22-build-order), each usab
 ## Next
 
 - **The book:** chapter 8, after meeting 8 on 29 December 2026 (the morphological table in full and stage 5, the
-  criteria); then a print edition, one PDF with a colour cover and a black-and-white body.
+  criteria), and the print edition rebuilt with it.
 - **The mentor:** slice 2, the schemas.
 
 ## Waiting on
