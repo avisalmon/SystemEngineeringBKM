@@ -4,14 +4,15 @@ Where the course, the book and the mentor stand, and what comes next, on one pag
 change that publishes a chapter, lands a slice or moves a date updates this page too, and a test fails when a
 published chapter is missing from it. The details are in the [backlog](backlog.md) and the [spec](spec.md).
 
-**Last checked:** 27 December 2026.
+**Last checked:** 28 December 2026.
 
 ## At a glance
 
 - **The course:** 7 of 13 meetings held. Next: meeting 8, sorting ideas, on 29 December 2026. Exercise 2 was
   handed in at meeting 7; all teams were asked to send their list of basic problems for feedback before going on.
-- **The book:** chapters 1 to 7 are published, each with its deck. Chapter 5, the workshop, is written as a
-  facilitator's guide, since the workshop itself was not recorded. Chapter 8 follows meeting 8.
+- **The book:** chapters 1 to 7 are published, each with its deck, a one-page summary at the end of every chapter,
+  and a glossary of the book's terms. Chapter 5, the workshop, is written as a facilitator's guide, since the
+  workshop itself was not recorded. Chapter 8 follows meeting 8.
 - **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
   phases 4 to 8 are being built. Next: slice 2, the schemas.
 
@@ -23,7 +24,7 @@ phase is the step of the [journey](journey.md) that the meeting teaches.
 | Meeting | Date | Topic | Phase | Book |
 |---|---|---|---|---|
 | 1 | 3.11.2026 | Introduction, the ICDM method, customer needs (part A) | 2 | [Chapter 1](../course/01_intro/README.md) and its deck: published |
-| 2 | 10.11.2026 | Collecting and analysing customer needs (part B) | 3 | [Chapter 2](../course/02_needs/README.md) and its deck: published. The NGT and market comparison sections are written from the slides until the recording of the meeting's second half arrives |
+| 2 | 10.11.2026 | Collecting and analysing customer needs (part B) | 3 | [Chapter 2](../course/02_needs/README.md) and its deck: published. The NGT and market comparison sections were rewritten in the lecturer's voice from the Zoom captions of the meeting's second half |
 | 3 | 17.11.2026 | External constraints and the characteristics | 3, 4 | [Chapter 3](../course/03_characteristics/README.md) and its deck: published |
 | 4 | 24.11.2026 | House of quality, decision table, performance spec | 4 | [Chapter 4](../course/04_house_and_spec/README.md) and its deck: published |
 | 5 | 1.12.2026 | QFD workshop, SRR, customer satisfaction functions | 4 | [Chapter 5](../course/05_qfd_workshop/README.md) and its deck: published. The workshop was held without cameras, so the chapter is a guide to running it, reconstructed from the lecturer's briefing in meeting 4, his requirements deck, the QRD formats workbook, the 2007 paper and the teams' reports in meeting 6 |
@@ -62,13 +63,11 @@ Thin slices in the order of [spec section 22](spec.md#22-build-order), each usab
 ## Next
 
 - **The book:** chapter 8, after meeting 8 on 29 December 2026 (the morphological table in full and stage 5, the
-  criteria); then chapter 5 when its material is gathered.
+  criteria); then a print edition, one PDF with a colour cover and a black-and-white body.
 - **The mentor:** slice 2, the schemas.
 
 ## Waiting on
 
-- **The recording of the second half of meeting 2,** to rewrite the NGT and market comparison sections of chapter 2
-  in the lecturer's voice.
 - **Dr. Amihud Hari's answers** to the [open questions](backlog.md#questions-for-dr-amihud-hari).
 
 ## Open decisions
