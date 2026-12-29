@@ -2,6 +2,7 @@
 
     python -m sebkm render course [--check]              the HTML pages of the course book
     python -m sebkm pdf course [--out FILE] [--html-only] the print edition (PDF)
+    python -m sebkm split course [--pdf FILE] [--out-dir DIR]  the print shop's pair: the cover and the inside
 """
 
 from __future__ import annotations
@@ -23,6 +24,13 @@ def main(argv: list[str] | None = None) -> int:
     pdf.add_argument("--out", metavar="FILE", help=f"where to write the PDF (default: {printing.DEFAULT_PDF})")
     pdf.add_argument("--html-only", action="store_true",
                      help="only write out/print/book.html and cover.html, to look at them in a browser")
+    split = commands.add_parser("split", help="cut the print edition into the print shop's pair: the cover alone "
+                                              "(colour) and the inside alone (grayscale, an even number of pages)")
+    split.add_argument("what", choices=["course"], help="course: the course book")
+    split.add_argument("--pdf", metavar="FILE", default=printing.DEFAULT_PDF,
+                       help=f"the print edition to cut (default: {printing.DEFAULT_PDF})")
+    split.add_argument("--out-dir", metavar="DIR",
+                       help=f"where to write {printing.COVER_PDF} and {printing.INSIDE_PDF} (default: out/print)")
     args = parser.parse_args(argv)
 
     for stream in (sys.stdout, sys.stderr):
@@ -31,6 +39,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "pdf":
             for line in printing.build(args.out, html_only=args.html_only):
+                print(line)
+            return 0
+        if args.command == "split":
+            for line in printing.split(args.pdf, args.out_dir):
                 print(line)
             return 0
         if args.check:

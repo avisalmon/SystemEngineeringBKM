@@ -96,3 +96,21 @@ def test_the_committed_pdf_is_current():
     pdf = (ROOT / printing.DEFAULT_PDF).read_bytes()
     assert pdf.startswith(b"%PDF-")
     assert len(pdf) < 6_000_000, "the print edition grew: a transform in print.css, or an image that is not downscaled"
+
+
+def test_the_print_shop_gets_the_cover_and_the_inside_apart(tmp_path):
+    """split() cuts the committed PDF into the cover alone and the inside alone: the inside keeps the links, the
+    bookmarks and the page numbers of the book, and ends on a whole sheet."""
+    pymupdf = pytest.importorskip("pymupdf")
+    assert len(printing.split(out_dir=tmp_path)) == 2
+    with pymupdf.open(ROOT / printing.DEFAULT_PDF) as whole, pymupdf.open(tmp_path / printing.COVER_PDF) as cover, \
+            pymupdf.open(tmp_path / printing.INSIDE_PDF) as inside:
+        assert [cover[i].get_label() for i in range(cover.page_count)] == ["Front", "Back"]
+        assert inside.page_count % 2 == 0, "the last sheet must be whole"
+        assert whole.page_count - cover.page_count - inside.page_count in (0, 2), "only blank pages may go"
+        assert inside[0].get_label() == "1" and inside[-1].get_label() == str(inside.page_count)
+        toc = inside.get_toc()
+        assert toc[0][2] == 3, "the table of contents is the third page of the inside"
+        assert all(page % 2 == 1 for level, _, page in toc if level == 1), "every part starts on an odd page"
+        assert len(inside[2].get_links()) == len(whole[4].get_links()) > 0, "the links of the contents survived the cut"
+        assert inside.metadata["keywords"] == whole.metadata["keywords"]

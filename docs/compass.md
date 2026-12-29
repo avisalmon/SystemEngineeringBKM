@@ -15,7 +15,8 @@ published chapter is missing from it. The details are in the [backlog](backlog.m
   and a glossary of the book's terms. Chapter 5, the workshop, is written as a facilitator's guide, since the
   workshop itself was not recorded. A print edition, [one PDF](../course/book.pdf) with a colour cover, a
   black-and-white body, page numbers in the contents and after every cross reference, is rebuilt after each
-  chapter. Chapter 8 follows meeting 8.
+  chapter; `python -m sebkm split course` cuts it into the cover and the inside for a print shop. Chapter 8
+  follows meeting 8.
 - **The mentor:** slice 1 of 6, the scaffold, is done. Phases 0 and 1 work, phases 2 and 3 run in conversation, and
   phases 4 to 8 are being built. Next: slice 2, the schemas.
 
