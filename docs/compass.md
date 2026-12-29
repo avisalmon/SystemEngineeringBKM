@@ -4,12 +4,13 @@ Where the course, the book and the mentor stand, and what comes next, on one pag
 change that publishes a chapter, lands a slice or moves a date updates this page too, and a test fails when a
 published chapter is missing from it. The details are in the [backlog](backlog.md) and the [spec](spec.md).
 
-**Last checked:** 28 December 2026.
+**Last checked:** 29 December 2026.
 
 ## At a glance
 
 - **The course:** 7 of 13 meetings held. Next: meeting 8, sorting ideas, on 29 December 2026. Exercise 2 was
   handed in at meeting 7; all teams were asked to send their list of basic problems for feedback before going on.
+  The lecturer's written feedback on exercise 2 is now part of chapters 2 to 5.
 - **The book:** chapters 1 to 7 are published, each with its deck, a one-page summary at the end of every chapter,
   and a glossary of the book's terms. Chapter 5, the workshop, is written as a facilitator's guide, since the
   workshop itself was not recorded. A print edition, [one PDF](../course/book.pdf) with a colour cover, a

@@ -32,8 +32,37 @@ The order agreed on 16 November 2026. Thin slices, each usable when it lands.
 - [ ] Chapters 5 to 13 and their decks, one after each meeting. The [compass](compass.md) shows where each stands.
 - [ ] The decks as PowerPoint files too, not only HTML.
 
+## The exercise review
+
+What the lecturer's written feedback on exercise 2 (December 2026) taught about reviewing a team's work; the
+lessons themselves are in chapters 2 to 5 and in spec section 6. Until `se-review` lands, the chat follows them by
+hand.
+
+- [ ] Read every file the team handed in: the Word report as well as the workbook. The report held the scenarios and
+      the house; a review of the workbook alone missed both.
+- [ ] Locate every finding: page or sheet, section, item number. A finding the team cannot find is not a finding.
+- [ ] Write like the lecturer: one or two sentences per finding, the fix in a line, the praise once in a closing
+      paragraph, not a paragraph of praise per section.
+- [ ] A scenario-set checklist in the review: routine, extreme synthetic nominal with the environmental extremes
+      inside it, maintenance or failure with its full anatomy, accident, vandalism or misuse, training, upgrade; and
+      the scenario rules: an adversary only initiates disruption, sensing, decision and actuation are separate
+      states, an exception path stays inside its scenario, binding assumptions are written.
+- [ ] A house check that runs by itself: the empty row, the empty column, the row that correlates with everything
+      (the Pareto rule, about a quarter of each symbol), and the weights coloured by Pareto.
+- [ ] Characteristic checks: a knowledge gap carries its Bonen level, a detection probability comes with a
+      false-alarm rate, a list metric carries its list and gets a step curve, at least six reference products.
+- [ ] Specification checks: a table, one requirement per line, a rationale of scenario and need, trade-offs only for
+      the important characteristics, the "other" characteristics with their value, a verification method next to
+      every scenario-success requirement.
+- [ ] Do not build "AI aids" that are only templates. The lecturer's aids described the format of a scenario and a
+      house, and checked form; every substantive finding came from his own reading. The critic checks substance.
+
 ## Questions for Dr. Amihud Hari
 
+- [ ] The Bonen scale for the knowledge gap: its middle levels, and how it maps to the four-level table in chapter 3
+      (his feedback used 1 for an adaptation and 3 for a feasibility question).
+- [ ] His file of scenario formats, which his feedback on exercise 2 says the AI needs before it can analyse
+      scenarios.
 - [ ] Which of exercise 2 items 8 to 13 belong to part 2ב and which to 2ג (2א is items 1 to 7).
 - [ ] The NGT standard deviation: his slides show the population value, the course workbooks compute the sample
       one. The guide uses the population value; the ranks do not change.
