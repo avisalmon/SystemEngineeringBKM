@@ -49,8 +49,11 @@ hand.
       states, an exception path stays inside its scenario, binding assumptions are written.
 - [ ] A house check that runs by itself: the empty row, the empty column, the row that correlates with everything
       (the Pareto rule, about a quarter of each symbol), and the weights coloured by Pareto.
-- [ ] Characteristic checks: a knowledge gap carries its Bonen level, a detection probability comes with a
-      false-alarm rate, a list metric carries its list and gets a step curve, at least six reference products.
+- [ ] Characteristic checks: a knowledge gap carries its Bonen level (1 adaptation and producibility, 2
+      engineering, 3 existence proof only, 4 research) per subsystem, the system gap is the maximum component gap
+      or one level above it, and the maximum allowed gap is written as a requirement at the system level and at the
+      subsystem level with named exceptions; a detection probability comes with a false-alarm rate, a list metric
+      carries its list and gets a step curve, at least six reference products.
 - [ ] Specification checks: a table, one requirement per line, a rationale of scenario and need, trade-offs only for
       the important characteristics, the "other" characteristics with their value, a verification method next to
       every scenario-success requirement.
@@ -59,8 +62,10 @@ hand.
 
 ## Questions for Dr. Amihud Hari
 
-- [ ] The Bonen scale for the knowledge gap: its middle levels, and how it maps to the four-level table in chapter 3
-      (his feedback used 1 for an adaptation and 3 for a feasibility question).
+- [x] The Bonen scale for the knowledge gap. Answered in writing on 2026-12-29, with Bonen's 1969 report and the
+      RTA paper attached: four levels, adaptation (plus producibility in ICDM), engineering, existence proof only,
+      research; the system gap is the maximum component gap or one level above it; the maximum allowed gap is a
+      mandatory characteristic written as a requirement. Now in chapter 3, "פער הידע", with the sources.
 - [ ] His file of scenario formats, which his feedback on exercise 2 says the AI needs before it can analyse
       scenarios.
 - [ ] Which of exercise 2 items 8 to 13 belong to part 2ב and which to 2ג (2א is items 1 to 7).
