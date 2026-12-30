@@ -67,5 +67,7 @@ layout; never copy a slide image.
    and PyMuPDF on this computer (`pip install playwright pymupdf`, then `playwright install chromium`); a test
    fails when the committed PDF was built from fewer chapters than the book has. Leaf through the new chapter's
    pages: a diagram that came out too small is redrawn tighter by the build, and one that is still unreadable
-   needs a shorter layout in the Markdown.
+   needs a shorter layout in the Markdown. When the book goes to a print shop, `.\env\Scripts\python.exe -m sebkm
+   split course` cuts that PDF into the pair they ask for, the cover alone (colour) and the inside alone
+   (grayscale, an even number of pages), in `out/print/`, which git ignores: the published book stays one file.
 5. Run the whole suite and publish the way `CLAUDE.local.md` says.

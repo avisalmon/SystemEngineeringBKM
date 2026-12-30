@@ -3,6 +3,8 @@
     python -m sebkm pdf course                  build course/book.pdf
     python -m sebkm pdf course --out some.pdf   build it somewhere else
     python -m sebkm pdf course --html-only      only write out/print/book.html and cover.html, for a browser
+    python -m sebkm split course                cut course/book.pdf into the print shop's pair, the cover
+                                                (out/print/book_cover.pdf) and the inside (book_inside.pdf)
 
 How it is made. The sources and the renderer of the site (sebkm/book.py) produce one long HTML file: a
 title page, a colophon, a table of contents, the front page of the book as a preface, every chapter and
@@ -36,6 +38,8 @@ from .book import Book, BookError, Doc, esc, plain, split_title
 
 OUT_DIR = bk.ROOT / "out" / "print"
 DEFAULT_PDF = "course/book.pdf"
+COVER_PDF = "book_cover.pdf"  # the print shop's pair, written to OUT_DIR by split()
+INSIDE_PDF = "book_inside.pdf"
 PRINT_CSS = "assets/print.css"
 STAMP = "SystemEngineeringBKM print edition"
 EDITION = "חורף 2026-27"
@@ -656,3 +660,65 @@ def check(pdf: str = DEFAULT_PDF) -> list[str]:
         if expected.encode() not in handle.read():
             return [f"{pdf} was built from fewer chapters than the book has (expected {expected!r} in its metadata)"]
     return []
+
+
+# The print shop's pair.
+
+METADATA_KEYS = ("title", "author", "subject", "keywords", "creator", "producer", "creationDate", "modDate")
+
+
+def split(pdf: str = DEFAULT_PDF, out_dir: str | Path | None = None) -> list[str]:
+    """Cut the print edition into the two files a print shop asks for: the cover alone (the front and the back,
+    in colour) and the inside alone (every numbered page, grayscale, with the links, the bookmarks and the page
+    labels of the book, and a blank page at the end when the count is odd, so the last sheet is whole).
+
+    The pages are told apart by their labels, which _assemble() set: "Cover" before the numbered pages,
+    "Back" after them. The print edition itself is not changed, and the pair goes to out/print/, which git
+    ignores: the book is published as one file, the pair is made when it goes to print."""
+    try:
+        import pymupdf
+    except ImportError as err:
+        raise BookError(f"{INSTALL_HINT}\n    ({err})") from err
+    source = bk.ROOT / pdf
+    if not source.is_file():
+        raise BookError(f"{pdf} is missing; run: python -m sebkm pdf course")
+    target_dir = Path(out_dir) if out_dir else OUT_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    report = []
+    with pymupdf.open(source) as whole:
+        inside = [i for i in range(whole.page_count) if whole[i].get_label().isdigit()]
+        if not inside or inside[0] == 0 or inside[-1] == whole.page_count - 1:
+            raise BookError(f"{pdf} has no cover around its numbered pages: was it built by python -m sebkm pdf course?")
+        metadata = {key: whole.metadata.get(key, "") for key in METADATA_KEYS}
+        toc, first, last = whole.get_toc(), inside[0], whole.page_count - 1
+        width, height = whole[first].rect.width, whole[first].rect.height
+
+        cover = pymupdf.open()
+        cover.insert_pdf(whole, from_page=0, to_page=0)
+        cover.insert_pdf(whole, from_page=last, to_page=last)
+        cover.set_page_labels([{"startpage": 0, "prefix": "Front", "style": ""},
+                               {"startpage": 1, "prefix": "Back", "style": ""}])
+        cover.set_metadata({**metadata, "title": f"{metadata['title']}: הכריכה"})
+        cover_path = target_dir / COVER_PDF
+        cover.save(cover_path, garbage=4, deflate=True)
+        report.append(f"wrote {_show(cover_path)}: {cover.page_count} pages, {cover_path.stat().st_size / 1_000_000:.1f} MB")
+        cover.close()
+
+        # The inside is cut from the whole in place, not copied into a new document: copying would lose the
+        # named destinations, and with them every link of the table of contents and the cross references.
+        whole.delete_pages([i for i in range(whole.page_count) if i not in inside])
+        whole.set_toc([[level, title, page - first] for level, title, page in toc if page - first >= 1])
+        if whole.page_count % 2:
+            whole.new_page(-1, width=width, height=height)
+        whole.set_page_labels([{"startpage": 0, "style": "D", "firstpagenum": 1}])
+        whole.set_metadata({**metadata, "title": f"{metadata['title']}: הפנים"})
+        inside_path = target_dir / INSIDE_PDF
+        whole.save(inside_path, garbage=4, deflate=True)
+        report.append(f"wrote {_show(inside_path)}: {whole.page_count} pages, "
+                      f"{inside_path.stat().st_size / 1_000_000:.1f} MB")
+    return report
+
+
+def _show(path: Path) -> str:
+    path = path.resolve()
+    return path.relative_to(bk.ROOT).as_posix() if path.is_relative_to(bk.ROOT) else str(path)
