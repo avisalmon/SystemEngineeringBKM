@@ -52,6 +52,10 @@ layout; never copy a slide image.
   `course_raw/private_terms.json` first, so the test catches them.
 * Check what the recording says against the slides; a word the transcript got wrong is fixed silently, a fact the
   lecturer got wrong gets an editor's note.
+* Names are where transcripts fail: automatic captions turn an author or a book title into a random word. Before
+  the chapter attributes a source, a quote or a story to someone, confirm the name in a second transcript or on the
+  slides; when it cannot be confirmed, say what the lecturer said ("הספר המפורסם") rather than guess
+  ([gotcha 7](../../../docs/gotchas.md)).
 
 ## Render, check, link
 
