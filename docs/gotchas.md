@@ -26,3 +26,9 @@ in Hebrew.
    test require it.
 6. **A recording shared as a private Google Drive link cannot be downloaded.** The link opens a sign-in page, not
    the file. Ask for the file to be shared as "Anyone with the link", or sent as a mail attachment.
+7. **Automatic captions turned an author's name into a random word, and the chapter cited the wrong book.** The
+   Panopto captions of meeting 8 rendered "הספר המפורסם של פיו" (Pugh) as "טיול", and chapter 8 attributed the
+   car-horn page to Pahl and Beitz as an editor's guess. A second transcript (local Whisper) had the name right.
+   Captions are fine for what was said and when; for who said it, which book and which company, confirm the name in
+   a second transcript or on the slides, and when it cannot be confirmed keep the lecturer's own words instead of
+   guessing. The `course-book` skill says so under house style.

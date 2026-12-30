@@ -72,7 +72,9 @@ hand.
 - [ ] The NGT standard deviation: his slides show the population value, the course workbooks compute the sample
       one. The guide uses the population value; the ranks do not change.
 - [ ] The card checklist (slide 12) that exercise 3 items 7 and 10 refer to.
-- [ ] Where the lesson recordings will come from.
+- [x] Where the lesson recordings will come from. Answered by practice: every meeting is recorded in Zoom and
+      published the next day on the course Moodle (Panopto), with the lecturer's notice to the class; the Panopto
+      captions give a timed transcript. Meeting 5 (1.12.2026) was a frontal workshop with no recording.
 - [ ] Whether he wants to review each chapter and deck before it is published.
 
 ## Proving it on real computers
