@@ -91,6 +91,26 @@ def test_the_cover_names_the_course_the_lecturer_and_the_edition(pb):
     assert cover.count('class="cover ') == 3, "the front, the inside of the front, and the back"
 
 
+def test_the_cover_draws_the_morphological_table_and_the_back_tells_about_the_lecturer(pb):
+    """The front: the table of the running example with one path through it, the labels laid over the drawing.
+    The back: the lecturer's biography, whose sources are in course/sources/README.md."""
+    cover = pb.cover_html()
+    front, back = cover.split('class="cover inside"')
+    assert front.count("<rect ") == len(printing.COVER_FUNCTIONS) == front.count('class="abs rowlab"')
+    assert front.count('class="abs collab"') == 6 and "חלופה 6" in front
+    for function in printing.COVER_FUNCTIONS:
+        assert function in front
+    assert "על המרצה" in back and printing.esc(printing.BIO) in back and "על הספר" in back
+    sources = (ROOT / "course" / "sources" / "README.md").read_text(encoding="utf-8")
+    assert "על המרצה" in sources and "https://doi.org/10.1002/sys.20065" in sources, "the sources of the biography"
+
+
+def test_the_back_cover_carries_the_qr_code_of_the_site(pb):
+    pytest.importorskip("segno")
+    back = pb.cover_html().split('class="cover back"')[1]
+    assert back.count('<img class="qr" src="data:image/svg+xml') == 1
+
+
 def test_the_committed_pdf_is_current():
     assert printing.check() == [], "run: python -m sebkm pdf course"
     pdf = (ROOT / printing.DEFAULT_PDF).read_bytes()

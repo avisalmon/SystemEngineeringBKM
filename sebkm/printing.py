@@ -14,11 +14,11 @@ the footer. It prints the file more than once, because the table of contents nee
 the previous pass, and because every part must start on an odd page: the browser does not do that for a
 right-to-left book, so blank pages are added by hand where they are needed, until nothing moves.
 PyMuPDF then turns the inside to grayscale, removes the page number from the pages a book leaves
-unnumbered, adds the cover (printed separately, in colour), the bookmarks, the page labels and the
-metadata, and saves the file.
+unnumbered, adds the cover (printed separately, in colour, with the QR code of the site drawn by segno),
+the bookmarks, the page labels and the metadata, and saves the file.
 
-Playwright and PyMuPDF are maintainer tools: they are not in requirements.txt, and the tests only build
-the HTML.
+Playwright, PyMuPDF and segno are maintainer tools: they are not in requirements.txt, and the tests only
+build the HTML.
 """
 
 from __future__ import annotations
@@ -46,6 +46,23 @@ EDITION = "חורף 2026-27"
 LECTURER = 'ד"ר עמיהוד הרי'
 EDITOR = "אבי סלמון"
 SUBTITLE = f"הקורס של {LECTURER} בטכניון, כספר: פרק לכל מפגש, בקולו של המרצה"
+ABOUT_BOOK = (f"{SUBTITLE}. הספר נכתב לאורך הקורס, ופרק חדש מתווסף אחרי כל מפגש. "
+              "הגרסה המעודכנת, המצגות והתרשימים הצבעוניים באתר.")
+# The lecturer, on the back cover. Every sentence has its sources in course/sources/README.md; a draft until
+# the lecturer sends his own text (he said in December 2026 that it needs rewriting).
+BIO = ('ד"ר עמיהוד הרי הוא בעל תואר ראשון בהנדסת תעשייה ותארים שני ושלישי בהבטחת איכות ואמינות, כולם מהטכניון. '
+       "במשך שנים שימש מנחה, יועץ ומרצה לשיטות תכן הנדסי ואיכות: ניהל את תחום התכן ההנדסי ושיטות האיכות ברפאל, "
+       "לימד תכן הנדסי בטכניון והיה פרופסור נלווה במרכז להנדסת מערכות והערכה (SEEC) של אוניברסיטת דרום אוסטרליה. "
+       "יחד עם פרופ' ויס פיתח את שיטת ICDM, שיטה משולבת ומונחית לקוח לתכן הקונספט של מוצרים ומערכות חדשים, "
+       "ועם פרופ' קאסר את תהליך QRD להגדרת דרישות איכות למערכות מורכבות. "
+       "פרסם עשרות מאמרים על תכן הנדסי ושיטות איכות, בכנסים של INCOSE ושל ICED ובכתב העת Systems Engineering, "
+       'ובהם השיטה "תכן קונספט לפי עלות". '
+       'כיום הוא מלמד בטכניון את הקורס "תכן הנדסי מערכתי מתקדם 1", שממפגשיו נכתב הספר הזה.')
+# The front cover is the morphological table of chapter 7, drawn for the running example of the book: the
+# functions of the window-cleaning system, six alternatives each, and the path of one concept through them.
+COVER_FUNCTIONS = ["להגיע אל החלון", "להיאחז בחזית", "להרטיב", "לקרצף", "לייבש בלי סימנים", "לנוע לחלון הבא",
+                   "להתריע על תקלה"]  # fmt: skip
+COVER_PATH = [2, 1, 3, 5, 0, 0, 4]  # the alternative the path takes for each function; alternative 0 is on the right
 MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
 MARGINS = {"top": "18mm", "bottom": "22mm", "left": "16mm", "right": "16mm"}
 FOOTER = (
@@ -53,8 +70,8 @@ FOOTER = (
     'font-size:9.5pt;color:#222"><span class="pageNumber"></span></div>'
 )
 INSTALL_HINT = (
-    "the print edition needs Playwright and PyMuPDF, which are maintainer tools (not in requirements.txt):\n"
-    "    python -m pip install playwright pymupdf\n"
+    "the print edition needs Playwright, PyMuPDF and segno, which are maintainer tools (not in requirements.txt):\n"
+    "    python -m pip install playwright pymupdf segno\n"
     "    python -m playwright install chromium"
 )
 MAX_PASSES = 5
@@ -189,19 +206,47 @@ def page_ref(dest: str) -> Token:
     return Token("html_inline", "", 0, content=f'<span class="pg" data-dest="{esc(dest)}"></span>')
 
 
-def motif() -> str:
-    """A house of quality, drawn faintly on the cover: a grid with a roof of nested triangles."""
-    lines = ['<svg class="motif" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
-             '<g fill="none" stroke="#fff" stroke-width="1.1" stroke-linejoin="round">']
-    for step in range(0, 40, 10):
-        lines.append(f'<path d="M{10 + step} 42 L50 {2 + step} L{90 - step} 42"/>')
-    lines.append('<rect x="10" y="42" width="80" height="68"/>')
-    for x in range(20, 90, 10):
-        lines.append(f'<path d="M{x} 42 V110"/>')
-    for y in range(52, 110, 10):
-        lines.append(f'<path d="M10 {y} H90"/>')
-    lines += ["</g>", "</svg>"]
-    return "".join(lines)
+def morph_grid() -> tuple[str, str]:
+    """The drawing of the front cover: a morphological table, with one path through it, in page millimetres.
+    Returns the SVG that covers the page and the labels laid over it as HTML, the functions on the right of
+    the table and the alternatives above it, since text is sharper in HTML than in an SVG."""
+    x0, y0, cw, ch = 14, 122, 24.5, 17.5  # the top left corner of the table and the size of a cell, in mm
+    cols, rows = 6, len(COVER_FUNCTIONS)
+    svg = ['<svg class="bg" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+           '<g fill="none" stroke="#d8d2c6" stroke-width=".3">']
+    for c in range(cols + 1):
+        svg.append(f'<path d="M{x0 + c * cw} {y0} V{y0 + rows * ch}"/>')
+    for r in range(rows + 1):
+        svg.append(f'<path d="M{x0} {y0 + r * ch} H{x0 + cols * cw}"/>')
+    svg.append("</g>")
+    centers = []
+    for r, c in enumerate(COVER_PATH):
+        cx, cy = x0 + (cols - 1 - c) * cw + cw / 2, y0 + r * ch + ch / 2  # alternative 0 is on the right
+        centers.append((cx, cy))
+        svg.append(f'<rect x="{cx - cw / 2 + 1.4}" y="{cy - ch / 2 + 1.4}" width="{cw - 2.8}" height="{ch - 2.8}" '
+                   'rx=".8" fill="#f26b21"/>')
+    points = " ".join(f"{x},{y}" for x, y in centers)
+    for stroke, width in (("#fff", 2.6), ("#1f1b16", 1)):  # the path, with a white edge where it crosses a cell
+        svg.append(f'<polyline points="{points}" fill="none" stroke="{stroke}" stroke-width="{width}" '
+                   'stroke-linejoin="round" stroke-linecap="round"/>')
+    svg += [f'<circle cx="{x}" cy="{y}" r="1.7" fill="#1f1b16"/>' for x, y in centers]
+    svg.append("</svg>")
+    labels = [f'<div class="abs rowlab" style="right:12mm;top:{y0 + r * ch + ch / 2 - 3}mm">{esc(text)}</div>'
+              for r, text in enumerate(COVER_FUNCTIONS)]
+    labels += [f'<div class="abs collab" style="left:{x0 + (cols - 1 - c) * cw + cw / 2 - 10}mm;top:{y0 - 6.5}mm;'
+               f'width:20mm">חלופה {c + 1}</div>' for c in range(cols)]
+    return "".join(svg), "".join(labels)
+
+
+def qr_code() -> str:
+    """The address of the site as a QR code on the back cover, an SVG in a data URI drawn by segno. Without
+    segno the cover is still assembled, for the tests and for a look in a browser, and says what is missing."""
+    try:
+        import segno
+    except ImportError:
+        return "<!-- the QR code of the site is missing: segno is not installed -->"
+    uri = segno.make(bk.PAGES_URL, error="m").svg_data_uri(dark="#1f1b16", light=None, border=0)
+    return f'<img class="qr" src="{esc(uri)}" alt="QR">'
 
 
 @dataclass
@@ -427,7 +472,8 @@ class PrintBook:
         out += ["</header>", f'<article class="prose">\n{self.book.blocks(part.body)}</article>', "</section>"]
         return "\n".join(out)
 
-    # The cover: three pages, the front, the blank inside of the front, and the back.
+    # The cover: three pages, the front, the blank inside of the front, and the back. The design, the
+    # morphological table of chapter 7, is the one the lecturer chose of ten candidates; print.css draws it.
 
     def blurb(self) -> str:
         """The first paragraph of the preface, for the back cover."""
@@ -440,6 +486,7 @@ class PrintBook:
     def cover_html(self) -> str:
         here = "out/print/cover.html"
         site = bk.PAGES_URL.replace("https://", "").rstrip("/")
+        grid, labels = morph_grid()
         return "\n".join([
             "<!DOCTYPE html>",
             f"<!-- {STAMP}, the cover, generated by python -m sebkm pdf course. -->",
@@ -452,7 +499,8 @@ class PrintBook:
             "</head>",
             "<body>",
             '<section class="cover front">',
-            motif(),
+            grid,
+            labels,
             f'<p class="eyebrow">{esc(bk.BOOK)}</p>',
             f"<h1>{esc(bk.COURSE)}</h1>",
             f'<p class="sub">{esc(SUBTITLE)}</p>',
@@ -463,13 +511,15 @@ class PrintBook:
             "</section>",
             '<section class="cover inside"></section>',
             '<section class="cover back">',
-            motif(),
             f'<p class="eyebrow">{esc(bk.COURSE)}</p>',
             f'<p class="blurb">{esc(self.blurb())}</p>',
-            f'<p class="small">{esc(SUBTITLE)}. הספר נכתב לאורך הקורס, ופרק חדש מתווסף אחרי כל מפגש. '
-            "הגרסה המעודכנת, המצגות והתרשימים הצבעוניים באתר.</p>",
+            '<h3 class="h">על המרצה</h3>',
+            f'<p class="bio">{esc(BIO)}</p>',
+            '<h3 class="h low">על הספר</h3>',
+            f'<p class="small">{esc(ABOUT_BOOK)}</p>',
             f'<p class="small">{esc(bk.AUTHOR_LINE)}.</p>',
-            f'<div class="foot"><span>{esc(bk.GUIDE)}</span><span dir="ltr">{esc(site)}</span></div>',
+            f'<div class="foot"><div class="site"><span>{esc(bk.GUIDE)}</span><span dir="ltr">{esc(site)}</span></div>'
+            f"{qr_code()}</div>",
             "</section>",
             f"<script>{DIAGRAM_SCRIPT}</script>",
             "</body>",
@@ -608,18 +658,20 @@ def build(out: str | None = None, html_only: bool = False) -> list[str]:
     """Build the print edition and report what was done, one line per step."""
     pb = PrintBook()
     html_path, cover_path = OUT_DIR / "book.html", OUT_DIR / "cover.html"
-    _write(cover_path, pb.cover_html())
-    report = [f"wrote {cover_path.relative_to(bk.ROOT).as_posix()}"]
     if html_only:
+        _write(cover_path, pb.cover_html())
         _write(html_path, pb.html())
-        report.append(f"wrote {html_path.relative_to(bk.ROOT).as_posix()} (no page numbers: open it in a browser)")
-        return report
+        return [f"wrote {cover_path.relative_to(bk.ROOT).as_posix()}",
+                f"wrote {html_path.relative_to(bk.ROOT).as_posix()} (no page numbers: open it in a browser)"]
     try:
         import pymupdf
+        import segno  # noqa: F401  the QR code on the back cover; without it the cover would print without one
         from playwright.sync_api import Error as PlaywrightError
         from playwright.sync_api import sync_playwright
     except ImportError as err:
         raise BookError(f"{INSTALL_HINT}\n    ({err})") from err
+    _write(cover_path, pb.cover_html())
+    report = [f"wrote {cover_path.relative_to(bk.ROOT).as_posix()}"]
     target = (bk.ROOT / (out or DEFAULT_PDF)).resolve()
     numbers: dict[str, int] = {}
     blanks: set[str] = set()
