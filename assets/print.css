@@ -139,23 +139,48 @@ blockquote.note > p:first-child > strong:first-child { color: #000; }
 .diagram foreignObject div, .diagram foreignObject p { unicode-bidi: plaintext; }
 
 /* The cover: the only colour in the book. Printed from out/print/cover.html, without page margins:
-   the front, the blank inside of the front, and the back. */
+   the front, the blank inside of the front, and the back. The design is the morphological table of
+   chapter 7, the one the lecturer chose of the ten candidates (December 2026): the front is a table
+   of six alternatives for the seven functions of the running example, with one path marked through it;
+   the back is orange, with the course in a paragraph, the lecturer and the book. The two fonts are
+   used only here; they are OFL, vendored with their licenses in assets/vendor/fonts (static faces:
+   Chromium embeds a variable font in a PDF as Type 3 outlines, a static one as a real font). */
+@font-face { font-family: "Assistant"; src: url(vendor/fonts/Assistant-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Assistant"; src: url(vendor/fonts/Assistant-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Assistant"; src: url(vendor/fonts/Assistant-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Secular One"; src: url(vendor/fonts/SecularOne-Regular.ttf); }
 .cover {
+  --ink: #1f1b16; --paper: #fbfaf6; --orange: #f26b21; --grid: #d8d2c6;
   position: relative; box-sizing: border-box; width: 210mm; height: 297mm; overflow: hidden;
-  padding: 26mm 22mm 20mm; display: flex; flex-direction: column; break-after: page;
-  color: #fff; background: #0b1f4b linear-gradient(155deg, #0b1f4b 0%, #1d4ed8 62%, #2563eb 100%);
+  padding: 24mm 20mm 18mm; display: flex; flex-direction: column; break-after: page;
+  font-family: "Assistant", var(--font); color: var(--ink); background: var(--paper);
 }
 .cover:last-child { break-after: auto; }
-.cover.inside { background: #fff; color: #000; }
-.cover .eyebrow { margin: 0; font-size: 15pt; font-weight: 600; letter-spacing: .02em; opacity: .92; }
-.cover h1 { margin: 8mm 0 6mm; font-size: 36pt; line-height: 1.15; font-weight: 800; white-space: nowrap; }
-.cover .sub { margin: 0; max-width: 140mm; font-size: 15pt; line-height: 1.5; opacity: .95; }
-.cover .lecturer { margin: 14mm 0 0; font-size: 22pt; font-weight: 700; }
-.cover .editor { margin: 2mm 0 0; font-size: 13pt; opacity: .9; }
+.cover.inside { background: #fff; }
+.cover svg.bg { position: absolute; inset: 0; width: 210mm; height: 297mm; z-index: 0; }
+.cover > * { position: relative; z-index: 1; }
+.cover p, .cover h1, .cover h3 { margin: 0; }
+.cover .eyebrow { font-size: 14pt; font-weight: 600; color: var(--orange); opacity: .9; }
+.cover h1 { font-family: "Secular One", var(--font); font-size: 42pt; line-height: 1.12; font-weight: 400; text-wrap: balance; }
+.cover .sub { max-width: 150mm; font-size: 13pt; line-height: 1.5; opacity: .95; }
+.cover .lecturer { font-size: 18pt; font-weight: 700; }
+.cover .editor { font-size: 12pt; opacity: .9; }
 .cover .foot {
-  margin-top: auto; padding-top: 6mm; border-top: 1px solid rgba(255, 255, 255, .45);
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; font-size: 11pt;
+  margin-top: auto; padding-top: 5mm; border-top: .3mm solid var(--ink);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; font-size: 10.5pt;
 }
-.cover .motif { position: absolute; left: -28mm; bottom: -36mm; width: 170mm; opacity: .14; }
-.cover.back .blurb { margin: 0 0 8mm; max-width: 150mm; font-size: 13.5pt; line-height: 1.7; }
-.cover.back .small { margin: 0 0 4mm; max-width: 150mm; font-size: 11pt; line-height: 1.6; opacity: .92; }
+/* The labels of the table, placed over the drawing: the functions on the right, the alternatives above */
+.cover .abs { position: absolute; z-index: 1; }
+.cover .rowlab { width: 44mm; text-align: right; font-size: 10.5pt; font-weight: 600; }
+.cover .collab { text-align: center; font-size: 8.5pt; color: #8a8378; }
+.cover.back { background: var(--orange); }
+.cover.back .eyebrow { font-size: 12pt; color: var(--ink); }
+.cover.back .blurb { margin: 8mm 0 10mm; max-width: 162mm; font-size: 14.5pt; line-height: 1.65; }
+.cover.back .h { margin: 0 0 2mm; font-size: 11.5pt; font-weight: 700; letter-spacing: .02em; color: #fff; }
+.cover.back .h.low { margin-top: auto; }
+.cover.back .bio { max-width: 162mm; font-size: 12.5pt; line-height: 1.65; }
+.cover.back .small { margin-top: 2mm; max-width: 162mm; font-size: 10.5pt; line-height: 1.55; opacity: .9; }
+.cover.back .foot { margin-top: 8mm; align-items: center; border-top-color: rgba(0, 0, 0, .35); }
+.cover.back .site { display: flex; flex-direction: column; gap: 1.5mm; }
+.cover.back .site span:first-child { font-weight: 700; }
+.cover.back .qr { display: block; width: 20mm; height: 20mm; }

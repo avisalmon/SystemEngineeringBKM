@@ -36,10 +36,11 @@ The order agreed on 16 November 2026. Thin slices, each usable when it lands.
       2026-12-30 that the guides are the most up-to-date description of each tool and speak to the team doing the
       exercise; the chapter follows the guide for procedure, formats and deliverables, and the recording adds the
       reasoning. The rule is in the `course-book` skill and in the book's preface; the audit is not done.
-- [ ] The cover of the print edition. Of ten candidate designs (December 2026) the lecturer prefers the one built
-      on the morphological table, "with some improvements" he has not named yet; the back-cover text about the
-      course and about him needs a real rewrite from his own words. Then port the design into `sebkm/printing.py`
-      and rebuild `course/book.pdf`.
+- [x] The cover of the print edition. Of ten candidate designs (December 2026) the lecturer prefers the one built
+      on the morphological table; ported as it is into `sebkm/printing.py` and `assets/print.css` on 2026-12-31
+      (fonts vendored in `assets/vendor/fonts/`, the QR code of the site by segno), and `course/book.pdf` rebuilt.
+      Still open, in the questions below: the improvements he wants, and his own back-cover text; the biography
+      on the back is a draft from his papers, each sentence sourced in `course/sources/README.md`.
 - [ ] The lecturer's edit of the whole book at the end of the course, the decks first (he says they need a lot of
       editing). For that: an editable Word copy of the book built from the same Markdown, and a walkthrough. Until
       then his corrections, emphases and sources arrive by mail and go into the chapters with their source named.
