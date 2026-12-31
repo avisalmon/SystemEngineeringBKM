@@ -52,6 +52,13 @@ layout; never copy a slide image.
   `course_raw/private_terms.json` first, so the test catches them.
 * Check what the recording says against the slides; a word the transcript got wrong is fixed silently, a fact the
   lecturer got wrong gets an editor's note.
+* A tool or a stage that has a course guide (the lecturer's `*_guide.pdf` on Moodle, archived in
+  `course_raw/moodle/`: benchmark, PBS, CSR and DQM, abstraction and functional analysis, solution principles, merge
+  cards, evaluation criteria, Pugh) follows the guide for the procedure, the formats, the checklists and the
+  deliverables: the lecturer says the guides are the most up-to-date description and speak to the team doing the
+  exercise. The recording adds the reasoning, the examples and the stories. Where they differ the guide wins,
+  unless the lecturer said in class that something changed; then an editor's note says so. Name the guide in the
+  chapter's header note and in "לקריאה נוספת".
 * Names are where transcripts fail: automatic captions turn an author or a book title into a random word. Before
   the chapter attributes a source, a quote or a story to someone, confirm the name in a second transcript or on the
   slides; when it cannot be confirmed, say what the lecturer said ("הספר המפורסם") rather than guess

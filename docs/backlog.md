@@ -31,6 +31,18 @@ The order agreed on 16 November 2026. Thin slices, each usable when it lands.
       when the recording arrives. It is a private Google Drive file (gotcha 6).
 - [ ] Chapters 5 to 13 and their decks, one after each meeting. The [compass](compass.md) shows where each stands.
 - [ ] The decks as PowerPoint files too, not only HTML.
+- [ ] A pass over chapters 3 to 8 against the course guides, tool by tool: benchmark, PBS, CSR and DQM, abstraction
+      and functional analysis, solution principles, merge cards, evaluation criteria, Pugh. The lecturer said on
+      2026-12-30 that the guides are the most up-to-date description of each tool and speak to the team doing the
+      exercise; the chapter follows the guide for procedure, formats and deliverables, and the recording adds the
+      reasoning. The rule is in the `course-book` skill and in the book's preface; the audit is not done.
+- [ ] The cover of the print edition. Of ten candidate designs (December 2026) the lecturer prefers the one built
+      on the morphological table, "with some improvements" he has not named yet; the back-cover text about the
+      course and about him needs a real rewrite from his own words. Then port the design into `sebkm/printing.py`
+      and rebuild `course/book.pdf`.
+- [ ] The lecturer's edit of the whole book at the end of the course, the decks first (he says they need a lot of
+      editing). For that: an editable Word copy of the book built from the same Markdown, and a walkthrough. Until
+      then his corrections, emphases and sources arrive by mail and go into the chapters with their source named.
 
 ## The exercise review
 
@@ -75,7 +87,14 @@ hand.
 - [x] Where the lesson recordings will come from. Answered by practice: every meeting is recorded in Zoom and
       published the next day on the course Moodle (Panopto), with the lecturer's notice to the class; the Panopto
       captions give a timed transcript. Meeting 5 (1.12.2026) was a frontal workshop with no recording.
-- [ ] Whether he wants to review each chapter and deck before it is published.
+- [x] Whether he wants to review each chapter and deck before it is published. Answered in practice on 2026-12-30,
+      when he read the book for the first time: the text keeps changing after every meeting, and he said that what
+      he says in class needs heavy editing and that the decks need a lot of it. Avi proposed that his full edit
+      wait for the end of the course, on an editable copy, with corrections, emphases and sources by mail until
+      then; the book's preface ("איך הספר נכתב") now says so, and every unedited chapter is a draft.
+- [ ] Which improvements he wants on the cover built on the morphological table, the one he prefers.
+- [ ] His own text for the back cover: the course in a paragraph, and his biography in his words. He said on
+      2026-12-30 that the draft needs more than a little improvement.
 
 ## Proving it on real computers
 
